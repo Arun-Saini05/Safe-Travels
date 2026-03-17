@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  overflow: hidden; /* Prevent scroll on full screen map */
+}
+
+/* Pulsing Red Marker for Real-Time Incidents */
+@keyframes pulse-red {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 20px rgba(239, 68, 68, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+.realtime-incident-marker {
+  background-color: #ef4444; /* Tailwind red-500 */
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  border: 2px solid white;
+  animation: pulse-red 2s infinite;
+}
+
+/* Animations for Mobile Search UI */
+@keyframes slide-up {
+  from { transform: translateY(100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Custom shadow for mobile UI elements */
+/* Custom Leaflet Popup Styling */
+.custom-district-popup .leaflet-popup-content-wrapper {
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+
+.custom-district-popup .leaflet-popup-content {
+  margin: 0;
+  width: auto !important;
+}
+
+.custom-district-popup .leaflet-popup-tip-container {
+  display: none; /* Optional: hide the triangle if you want it more like a clean card */
+}
+
+.custom-district-popup .leaflet-popup-close-button {
+  display: none;
+}
